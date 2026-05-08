@@ -23,7 +23,7 @@ export default async function PacientesPersonalPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <Users className="text-blue-600 size-6" />
+            <Users className="text-teal-600 size-6" />
             Directorio de Pacientes
           </h1>
           <p className="text-slate-500">Busca pacientes para consultar su historial o añade nuevos al sistema.</p>
@@ -78,7 +78,7 @@ export default async function PacientesPersonalPage() {
                       <PacienteFormSheet paciente={p} />
                       <Link 
                         href={`/personal/vacunacion/nuevo-registro?dni=${p.documento_identidad}`}
-                        className="bg-blue-50 text-blue-600 hover:bg-blue-100 hover:text-blue-700 px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                        className="bg-teal-50 text-teal-600 hover:bg-teal-100 hover:text-teal-700 px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors"
                       >
                         <Syringe className="size-3.5" /> Aplicar Vacuna
                       </Link>

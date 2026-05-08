@@ -37,9 +37,9 @@ export function PacienteFormSheet({ paciente }: { paciente?: any }) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         {paciente ? (
-          <button className="text-blue-600 hover:text-blue-800 flex items-center gap-1 font-medium"><Edit2 className="size-4"/> Editar</button>
+          <button className="text-teal-600 hover:text-teal-800 flex items-center gap-1 font-medium"><Edit2 className="size-4"/> Editar</button>
         ) : (
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-sm">
+          <button className="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-sm">
             <Plus className="size-4" /> Registrar Paciente
           </button>
         )}
@@ -47,7 +47,7 @@ export function PacienteFormSheet({ paciente }: { paciente?: any }) {
       <SheetContent className="overflow-y-auto sm:max-w-md">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <User className="text-blue-600" />
+            <User className="text-teal-600" />
             {paciente ? "Editar Paciente" : "Nuevo Paciente"}
           </SheetTitle>
           <SheetDescription>
@@ -91,7 +91,7 @@ export function PacienteFormSheet({ paciente }: { paciente?: any }) {
             <label className="text-sm font-medium">Municipio Residencia</label>
             <input name="municipio_residencia" defaultValue={paciente?.municipio_residencia} className="w-full p-2 border rounded-md" />
           </div>
-          <button disabled={loading} type="submit" className="w-full bg-blue-600 text-white p-2 rounded-md font-medium mt-6 hover:bg-blue-700 disabled:opacity-50">
+          <button disabled={loading} type="submit" className="w-full bg-teal-600 text-white p-2 rounded-md font-medium mt-6 hover:bg-teal-700 disabled:opacity-50">
             {loading ? "Guardando..." : "Guardar Paciente"}
           </button>
         </form>

@@ -79,7 +79,7 @@ function NuevoRegistroVacunaContent() {
     <div className="max-w-3xl mx-auto space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-          <Syringe className="text-blue-600 size-6" />
+          <Syringe className="text-teal-600 size-6" />
           Registrar Nueva Dosis
         </h1>
         <p className="text-slate-500">Aplica biológicos del PAI. Todo registro queda guardado con tu firma digital.</p>
@@ -96,10 +96,10 @@ function NuevoRegistroVacunaContent() {
             value={dni}
             onChange={(e) => setDni(e.target.value)}
             placeholder="Ingresa el Documento (DNI)" 
-            className="flex-1 p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+            className="flex-1 p-3 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all"
             required
           />
-          <button disabled={loading} type="submit" className="bg-blue-100 hover:bg-blue-200 text-blue-700 px-6 font-semibold rounded-lg flex items-center gap-2 transition-colors">
+          <button disabled={loading} type="submit" className="bg-teal-100 hover:bg-teal-200 text-teal-700 px-6 font-semibold rounded-lg flex items-center gap-2 transition-colors">
             <Search className="size-4" /> Buscar
           </button>
         </div>
@@ -107,10 +107,10 @@ function NuevoRegistroVacunaContent() {
 
       {paciente && (
         <form onSubmit={handleSubmit} className="bg-white rounded-xl border shadow-sm animate-in fade-in slide-in-from-bottom-4">
-          <div className="p-6 border-b flex justify-between items-center bg-blue-50/50 rounded-t-xl">
+          <div className="p-6 border-b flex justify-between items-center bg-teal-50/50 rounded-t-xl">
             <div>
-              <h3 className="font-bold text-lg text-blue-900">{paciente.primer_apellido} {paciente.nombres}</h3>
-              <p className="text-sm text-blue-700">DNI: {paciente.documento_identidad} • {paciente.genero}</p>
+              <h3 className="font-bold text-lg text-teal-900">{paciente.primer_apellido} {paciente.nombres}</h3>
+              <p className="text-sm text-teal-700">DNI: {paciente.documento_identidad} • {paciente.genero}</p>
             </div>
             <div className="text-emerald-600 flex items-center gap-1 font-medium bg-emerald-100 px-3 py-1 rounded-full text-sm">
               <CheckCircle className="size-4" /> Paciente Verificado
@@ -142,7 +142,7 @@ function NuevoRegistroVacunaContent() {
             </div>
           </div>
           <div className="p-6 border-t bg-slate-50 flex justify-end rounded-b-xl">
-            <button disabled={loading} type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium flex items-center gap-2 shadow-sm disabled:opacity-50">
+            <button disabled={loading} type="submit" className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-lg font-medium flex items-center gap-2 shadow-sm disabled:opacity-50">
               <Save className="size-5" /> {loading ? "Procesando..." : "Registrar Aplicación (PAI)"}
             </button>
           </div>

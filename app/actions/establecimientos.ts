@@ -14,6 +14,7 @@ export async function saveEstablecimiento(formData: FormData) {
       nombre_establecimiento: formData.get("nombre_establecimiento") as string,
       tipo_establecimiento: formData.get("tipo_establecimiento") as string,
       nivel_atencion: parseInt(formData.get("nivel_atencion") as string) || 1,
+      municipio_id: (formData.get("municipio_id") as string) || null,
       activo: formData.get("activo") === "true",
     }
 

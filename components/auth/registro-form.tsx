@@ -74,7 +74,7 @@ export function RegistroForm() {
   // Si el registro fue exitoso, mostrar mensaje de verificación
   if (success) {
     return (
-      <Card className="shadow-2xl border-blue-100 rounded-2xl">
+      <Card className="shadow-2xl shadow-teal-900/5 border-white/50 rounded-2xl backdrop-blur-xl bg-white/80">
         <CardHeader className="text-center pb-8 pt-8">
           <CardTitle className="text-3xl font-extrabold text-emerald-600">
             ¡Registro Exitoso!
@@ -86,7 +86,7 @@ export function RegistroForm() {
         </CardHeader>
         <CardFooter className="justify-center pb-8">
           <Link href="/login">
-            <Button variant="outline" className="border-blue-200 text-blue-700 hover:bg-blue-50">
+            <Button variant="outline" className="border-teal-200 text-teal-700 hover:bg-teal-50 shadow-sm">
               Ir a Iniciar Sesión
             </Button>
           </Link>
@@ -96,10 +96,10 @@ export function RegistroForm() {
   }
  
   return (
-    <Card className="shadow-2xl border-blue-100 rounded-2xl">
+    <Card className="shadow-2xl shadow-teal-900/5 border-white/50 rounded-2xl backdrop-blur-xl bg-white/80">
       <CardHeader className="text-center space-y-4 pb-6 pt-6">
-        <div className="mx-auto bg-blue-100 p-3 rounded-full w-14 h-14 flex items-center justify-center">
-          <Hospital className="text-blue-700 w-8 h-8" />
+        <div className="mx-auto bg-teal-50 p-3 rounded-full w-14 h-14 flex items-center justify-center ring-8 ring-teal-50/50">
+          <Hospital className="text-teal-600 w-8 h-8" />
         </div>
         <div>
           <CardTitle className="text-3xl font-extrabold text-slate-800">Solicitar Acceso</CardTitle>
@@ -126,7 +126,7 @@ export function RegistroForm() {
               onChange={handleChange}
               required
               disabled={loading}
-              className="h-11 border-slate-200 focus-visible:ring-blue-500"
+              className="h-11 border-slate-200 focus-visible:ring-teal-500 bg-white/50"
             />
           </div>
  
@@ -141,7 +141,7 @@ export function RegistroForm() {
               onChange={handleChange}
               required
               disabled={loading}
-              className="h-11 border-slate-200 focus-visible:ring-blue-500"
+              className="h-11 border-slate-200 focus-visible:ring-teal-500 bg-white/50"
             />
           </div>
  
@@ -157,7 +157,7 @@ export function RegistroForm() {
               required
               minLength={6}
               disabled={loading}
-              className="h-11 border-slate-200 focus-visible:ring-blue-500"
+              className="h-11 border-slate-200 focus-visible:ring-teal-500 bg-white/50"
             />
           </div>
  
@@ -169,7 +169,7 @@ export function RegistroForm() {
               value={formData.rol}
               onChange={handleChange}
               disabled={loading}
-              className="flex h-11 w-full rounded-md border border-slate-200 bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="flex h-11 w-full rounded-md border border-slate-200 bg-white/50 px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             >
               <option value="Personal de Salud">Personal de Salud</option>
               <option value="Administrador">Administrador</option>
@@ -186,17 +186,17 @@ export function RegistroForm() {
               value={formData.establecimiento_id}
               onChange={handleChange}
               disabled={loading}
-              className="h-11 border-slate-200 focus-visible:ring-blue-500"
+              className="h-11 border-slate-200 focus-visible:ring-teal-500 bg-white/50"
             />
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4 px-8 pb-8 pt-2">
-          <Button type="submit" className="w-full h-12 text-md font-semibold bg-blue-600 hover:bg-blue-700 rounded-xl" disabled={loading}>
+          <Button type="submit" className="w-full h-12 text-md font-semibold bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 shadow-md shadow-teal-500/20 rounded-xl border-0" disabled={loading}>
             {loading ? "Procesando Registro..." : "Enviar Solicitud"}
           </Button>
           <p className="text-sm text-slate-500 text-center font-medium">
             ¿Ya tienes cuenta?{" "}
-            <Link href="/login" className="text-blue-600 hover:text-blue-700 hover:underline">
+            <Link href="/login" className="text-teal-600 hover:text-teal-700 hover:underline font-semibold">
               Inicia sesión aquí
             </Link>
           </p>

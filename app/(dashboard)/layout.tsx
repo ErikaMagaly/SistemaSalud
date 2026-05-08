@@ -42,7 +42,7 @@ export default async function DashboardLayout({
       <SidebarInset className="bg-slate-50/50">
         {/* ─── Header del contenido ─── */}
         <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-white px-4 shadow-sm z-10">
-          <SidebarTrigger className="-ml-1 text-slate-500 hover:text-blue-600 transition-colors" />
+          <SidebarTrigger className="-ml-1 text-slate-500 hover:text-teal-600 transition-colors" />
           <Separator
             orientation="vertical"
             className="mr-2 data-[orientation=vertical]:h-6 bg-slate-200"

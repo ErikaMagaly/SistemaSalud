@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js"
 import { Users, Plus, Search } from "lucide-react"
 import { UserActions } from "@/components/admin/user-actions"
-
+import { UsuarioFormSheet } from "@/components/admin/usuario-form-sheet"
 export default async function UsuariosAdminPage() {
   // Usamos el cliente Admin para bypasear RLS y poder ver a todos los usuarios
   const supabaseAdmin = createClient(
@@ -20,14 +20,12 @@ export default async function UsuariosAdminPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <Users className="text-blue-600 size-6" />
+            <Users className="text-teal-600 size-6" />
             Personal del Sistema
           </h1>
           <p className="text-slate-500">Gestiona médicos, enfermeras y auditores.</p>
         </div>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-sm">
-          <Plus className="size-4" /> Nuevo Personal
-        </button>
+        <UsuarioFormSheet />
       </div>
 
       <div className="bg-white rounded-xl border shadow-sm overflow-hidden">
@@ -60,7 +58,7 @@ export default async function UsuariosAdminPage() {
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                         u.rol === 'Administrador' ? 'bg-purple-100 text-purple-700' :
                         u.rol === 'Auditor' ? 'bg-orange-100 text-orange-700' :
-                        'bg-blue-100 text-blue-700'
+                        'bg-teal-100 text-teal-700'
                       }`}>
                         {u.rol}
                       </span>

@@ -22,7 +22,7 @@ export default async function RegistrosAdminPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-          <Syringe className="text-blue-600 size-6" />
+          <Syringe className="text-teal-600 size-6" />
           Registros de Vacunación PAI
         </h1>
         <p className="text-slate-500">Historial transaccional global de todas las vacunas aplicadas en la red.</p>
@@ -53,7 +53,7 @@ export default async function RegistrosAdminPage() {
                       {r.paciente?.nombres} {r.paciente?.primer_apellido}
                     </td>
                     <td className="px-6 py-4">
-                      <span className="px-2 py-1 bg-blue-50 text-blue-700 font-semibold rounded-md">
+                      <span className="px-2 py-1 bg-teal-50 text-teal-700 font-semibold rounded-md">
                         {r.vacuna?.vacuna_nombre}
                       </span>
                     </td>

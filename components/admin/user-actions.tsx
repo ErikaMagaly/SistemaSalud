@@ -57,41 +57,53 @@ export function UserActions({ usuario }: { usuario: any }) {
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="p-2 rounded-md hover:bg-slate-100 transition-colors" disabled={loading}>
-        <MoreHorizontal className="size-4 text-slate-500" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48">
-        <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        
-        <DropdownMenuItem onClick={handleToggleEstado} className="cursor-pointer">
-          {usuario.activo ? (
-            <><PowerOff className="size-4 mr-2 text-red-500" /> Desactivar cuenta</>
-          ) : (
-            <><Power className="size-4 mr-2 text-emerald-500" /> Activar cuenta</>
-          )}
-        </DropdownMenuItem>
+    <div className="flex items-center justify-end gap-2">
+      {/* Botón Suspender/Activar */}
+      <button 
+        onClick={handleToggleEstado} 
+        disabled={loading}
+        title={usuario.activo ? "Suspender acceso" : "Reactivar acceso"}
+        className={`p-2 rounded-lg transition-colors border ${
+          usuario.activo 
+            ? 'bg-rose-50 text-rose-600 hover:bg-rose-100 border-rose-100' 
+            : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border-emerald-100'
+        }`}
+      >
+        {usuario.activo ? <PowerOff className="size-4" /> : <Power className="size-4" />}
+      </button>
 
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger className="cursor-pointer">
-            <ShieldAlert className="size-4 mr-2 text-blue-500" />
-            Cambiar Rol
-          </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
-            <DropdownMenuRadioGroup value={usuario.rol} onValueChange={handleRolChange}>
-              <DropdownMenuRadioItem value="Administrador" className="cursor-pointer">Administrador</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="Personal de Salud" className="cursor-pointer">Personal de Salud</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="Auditor" className="cursor-pointer">Auditor</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
+      {/* Menú exclusivo para cambiar el rol (ya que son varias opciones) */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button 
+            disabled={loading}
+            title="Cambiar nivel de rol"
+            className="p-2 rounded-lg bg-teal-50 text-teal-600 hover:bg-teal-100 border border-teal-100 transition-colors"
+          >
+            <ShieldAlert className="size-4" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-52 backdrop-blur-xl bg-white/95 border border-teal-100/50 shadow-xl shadow-teal-900/10 rounded-xl p-2 animate-in zoom-in-95 duration-200">
+          <DropdownMenuLabel className="font-bold text-slate-400 text-[10px] uppercase tracking-wider px-2 py-1">
+            Asignar Rol
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={usuario.rol} onValueChange={handleRolChange}>
+            <DropdownMenuRadioItem value="Administrador" className="cursor-pointer rounded-md focus:bg-teal-50 font-medium text-sm">Administrador</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="Personal de Salud" className="cursor-pointer rounded-md focus:bg-teal-50 font-medium text-sm">Personal de Salud</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="Auditor" className="cursor-pointer rounded-md focus:bg-teal-50 font-medium text-sm">Auditor Médico</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleDelete} className="cursor-pointer text-red-600 focus:text-red-600 focus:bg-red-50">
-          <Trash2 className="size-4 mr-2" /> Eliminar usuario
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      {/* Botón Eliminar */}
+      <button 
+        onClick={handleDelete} 
+        disabled={loading}
+        title="Eliminar de la red"
+        className="p-2 rounded-lg bg-slate-50 text-slate-400 hover:bg-rose-50 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition-colors"
+      >
+        <Trash2 className="size-4" />
+      </button>
+    </div>
   )
 }

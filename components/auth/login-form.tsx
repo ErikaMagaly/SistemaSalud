@@ -87,10 +87,10 @@ export function LoginForm() {
   }
  
   return (
-    <Card className="shadow-2xl border-blue-100 rounded-2xl">
+    <Card className="shadow-2xl shadow-teal-900/5 border-white/50 rounded-2xl backdrop-blur-xl bg-white/80">
       <CardHeader className="text-center space-y-4 pb-8 pt-8">
-        <div className="mx-auto bg-blue-100 p-3 rounded-full w-14 h-14 flex items-center justify-center">
-          <Hospital className="text-blue-700 w-8 h-8" />
+        <div className="mx-auto bg-teal-50 p-3 rounded-full w-14 h-14 flex items-center justify-center ring-8 ring-teal-50/50">
+          <Hospital className="text-teal-600 w-8 h-8" />
         </div>
         <div>
           <CardTitle className="text-3xl font-extrabold text-slate-800">Bienvenido</CardTitle>
@@ -116,13 +116,13 @@ export function LoginForm() {
               onChange={(e) => setEmail(e.target.value)}
               required
               disabled={loading}
-              className="h-12 border-slate-200 focus-visible:ring-blue-500"
+              className="h-12 border-slate-200 focus-visible:ring-teal-500 bg-white/50"
             />
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="password" className="text-slate-700 font-semibold">Contraseña</Label>
-              <Link href="#" className="text-sm font-medium text-blue-600 hover:text-blue-500">¿Olvidaste tu contraseña?</Link>
+              <Link href="#" className="text-sm font-medium text-teal-600 hover:text-teal-500">¿Olvidaste tu contraseña?</Link>
             </div>
             <Input
               id="password"
@@ -133,17 +133,17 @@ export function LoginForm() {
               required
               minLength={6}
               disabled={loading}
-              className="h-12 border-slate-200 focus-visible:ring-blue-500"
+              className="h-12 border-slate-200 focus-visible:ring-teal-500 bg-white/50"
             />
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4 px-8 pb-8 pt-4">
-          <Button type="submit" className="w-full h-12 text-md font-semibold bg-blue-600 hover:bg-blue-700 rounded-xl" disabled={loading}>
+          <Button type="submit" className="w-full h-12 text-md font-semibold bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 shadow-md shadow-teal-500/20 rounded-xl border-0" disabled={loading}>
             {loading ? "Verificando Credenciales..." : "Iniciar Sesión"}
           </Button>
           <p className="text-sm text-center text-slate-500 font-medium">
             ¿Nuevo en el hospital?{" "}
-            <Link href="/registro" className="text-blue-600 hover:text-blue-700 hover:underline">
+            <Link href="/registro" className="text-teal-600 hover:text-teal-700 hover:underline font-semibold">
               Solicitar acceso
             </Link>
           </p>
